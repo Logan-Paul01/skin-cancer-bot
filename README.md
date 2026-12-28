@@ -9,7 +9,7 @@ Send the bot a photo of a skin lesion -> the model returns its top-3 predictions
 ## Status
 
 - First baseline trained 25 Dec 2026: frozen ResNet18 embeddings + logistic-regression head. Test set (1,429 images, lesion-level split): **66.6% accuracy / 0.519 macro-F1** (class-balanced), melanoma recall 44.9%. Details in [RESULTS.md](RESULTS.md).
-- The baseline head is saved in the repo (`model/head.json`) and served by a Gradio web demo (`app.py`) and a static browser demo (`docs/`), re-verified 28 Dec 2026 on a fresh rebuild of the ResNet18 embeddings (same numbers).
+- The baseline head is saved in the repo (`model/head.json`) and served by a Gradio web demo (`app.py`) and a static browser demo in `docs/`, live at https://logan-paul01.github.io/skin-cancer-bot/ . Rebuilt 28 Dec 2026 from fresh ResNet18 embeddings in GitHub Actions: 66.5% accuracy / 0.518 macro-F1 (original run 66.6% / 0.519; small solver-version difference).
 - That is a starting point, not a shippable model. The GPU fine-tune (EfficientNet-B0) is the next step.
 - Second dataset prepared: PAD-UFES-20 (2,298 smartphone photos, 6 classes) has a loader (`src/prepare_pad_ufes.py`) and label set (`src/labels_pad.py`). See [docs/DATASETS.md](docs/DATASETS.md); Fitzpatrick17k is noted there as fairness-evaluation data.
 
@@ -84,7 +84,7 @@ python src/bot.py
 - Model files in the repo: `model/head.json` (StandardScaler + class-balanced logistic regression weights, classes, preprocessing, metrics; ~45 KB). The image features are computed at runtime with torchvision's ImageNet ResNet18 (fc removed), so the repo does not carry the 45 MB backbone.
 - Run locally: `pip install -r requirements-ui.txt` then `python app.py` (listens on `$PORT`, default 7860). CPU only; batch size 1, no Gradio queue.
 - Deploy on Render: `render.yaml` defines a free Python web service with build `pip install -r requirements-ui.txt` and start `python app.py`. The free tier has 512 MB RAM, which is tight for torch + Gradio; if it is killed on boot, move to a 1 GB plan or a free Hugging Face Space (Gradio SDK, use `requirements-ui.txt` and `app.py` as the entry point).
-- Static browser-only demo in `docs/` (GitHub Pages): runs the int8-quantized ResNet18 feature extractor in onnxruntime-web and the logistic head in JavaScript; no server, photo stays in the browser. Model artifacts are rebuilt by `src/build_web_model.py` (GitHub Actions workflow `build-web-model.yml`).
+- Static browser-only demo in `docs/`, hosted on GitHub Pages at https://logan-paul01.github.io/skin-cancer-bot/ : runs the int8-quantized ResNet18 feature extractor in onnxruntime-web and the logistic head in JavaScript; no server, photo stays in the browser. Model artifacts (`model/head.json`, `docs/model/head.json`, `docs/model/resnet18_features_qdq.onnx`) are rebuilt by `src/build_web_model.py` (GitHub Actions workflow `build-web-model.yml`).
 
 ## Repo layout
 
@@ -133,5 +133,5 @@ docs/
 - [ ] Grad-CAM heatmap in the reply (show what the model looked at)
 - [ ] image quality checks (not a dermoscopic photo -> tell the user)
 - [x] simple web demo (Gradio `app.py` + `render.yaml`)
-- [ ] managed public hosting of the Gradio app (Render signup blocked on GitHub login; the static demo runs on GitHub Pages)
+- [ ] managed public hosting of the Gradio app (Render signup blocked on GitHub login; the static browser demo is live on GitHub Pages)
 - [ ] calibration (temperature scaling) and a confidence floor: below 0.6 show no class guess
