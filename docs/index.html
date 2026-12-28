@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skin lesion classifier - demo (NOT a diagnosis)</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; max-width: 720px; margin: 0 auto; padding: 20px; line-height: 1.45; }
+  h1 { font-size: 1.35rem; margin-bottom: .2rem; }
+  .warn { border: 1px solid #c33; background: rgba(204,51,51,.08); padding: 10px 12px; border-radius: 8px; font-size: .92rem; }
+  .muted { opacity: .75; font-size: .88rem; }
+  button { padding: 10px 16px; font-size: 1rem; border-radius: 8px; border: 1px solid #888; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  canvas { max-width: 100%; border-radius: 8px; border: 1px solid #8883; display: none; }
+  table { border-collapse: collapse; margin-top: 12px; width: 100%; }
+  td, th { border-bottom: 1px solid #8884; padding: 6px 8px; text-align: left; }
+  .bar { height: 8px; background: #4a90d9; border-radius: 4px; }
+  #status { margin: 10px 0; font-size: .92rem; }
+  #result { display: none; }
+  #result h2 { font-size: 1.05rem; }
+</style>
+</head>
+<body>
+<h1>Skin lesion classifier - educational demo</h1>
+<p class="muted">HAM10000 baseline: frozen ResNet18 (quantized for the browser) + logistic regression, 7 classes. Runs entirely in your browser; your photo is not uploaded anywhere.</p>
+<div class="warn"><strong>NOT A DIAGNOSIS.</strong> This is an educational demo, not a medical device and not medical advice. A photo cannot replace a doctor's exam. The model was trained on dermoscopic images of mostly light skin and can be wrong, especially on phone photos. If a mole is new, changing, bleeding, asymmetric or you are worried, see a doctor or dermatologist.</div>
+
+<p>
+  <input type="file" id="file" accept="image/*" capture="environment">
+  <br><br>
+  <button id="go" disabled>Classify</button>
+</p>
+<canvas id="canvas" width="256" height="256"></canvas>
+<div id="status"></div>
+
+<div id="result">
+  <h2>Top possibilities (NOT a diagnosis)</h2>
+  <table id="preds"></table>
+  <p id="lowconf" class="muted" style="display:none">The model is not confident about the top class (under 60%). A low score does not mean the lesion is harmless.</p>
+  <div id="info"></div>
+  <p class="muted">Model: 66.6% accuracy / 0.519 macro-F1 on the 1,429-image HAM10000 test split (full-precision model; this page uses an int8-quantized ResNet18 so predictions can differ slightly).</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.19.2/dist/ort.min.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
