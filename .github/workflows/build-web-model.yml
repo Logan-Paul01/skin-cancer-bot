@@ -22,7 +22,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install --index-url https://download.pytorch.org/whl/cpu torch==2.3.0+cpu torchvision==0.18.0+cpu
-          pip install -r requirements.txt onnx==1.17.0 onnxruntime ml_dtypes joblib pytest pyarrow "numpy<2" "pandas<3"
+          pip install -r requirements.txt onnx==1.17.0 onnxruntime ml_dtypes joblib pytest pyarrow==17.0.0 "numpy<2" "pandas<3"
       - name: Build head + ONNX model
         run: python src/build_web_model.py --download
       - name: Tests

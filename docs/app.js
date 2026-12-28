@@ -1,5 +1,5 @@
 // Browser demo: ResNet18 features (int8 QDQ ONNX) + logistic head in JS.
-// Educational demo only - NOT a diagnosis.
+// Hackathon demo only - NOT a diagnosis.
 const MEAN = [0.485, 0.456, 0.406];
 const STD = [0.229, 0.224, 0.225];
 
@@ -116,7 +116,7 @@ function render(top) {
      <p>What it is: ${f.what}</p>
      <p>How it happens: ${f.how}</p>
      <p>What to do: ${f.next}</p>
-     <div class="warn"><strong>NOT A DIAGNOSIS.</strong> This is general information from an educational demo, not medical advice. See a doctor about any real skin concern.</div>`;
+     <div class="warn"><strong>NOT A DIAGNOSIS.</strong> This is general information from a hackathon demo, not medical advice. See a doctor about any real skin concern.</div>`;
   resultEl.style.display = 'block';
 }
 

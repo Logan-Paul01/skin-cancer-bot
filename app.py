@@ -5,7 +5,7 @@ probabilities from the baseline model (frozen ResNet18 features + logistic
 regression head) -> plain-language notes about the top class -> a visible
 "not a diagnosis" disclaimer.
 
-This is an educational demo, not a medical device. See docs/DISCLAIMER.md.
+This is a hackathon demo, not a medical device. See docs/DISCLAIMER.md.
 
 Run locally:
     pip install -r requirements.txt -r requirements-ui.txt
@@ -39,7 +39,7 @@ MODEL_DIR = Path(os.environ.get("MODEL_DIR", ROOT / "model"))
 HEAD_PATH = MODEL_DIR / "head.json"
 
 DISCLAIMER = (
-    "**This is an educational demo, not a diagnosis and not medical advice.** "
+    "**This is a hackathon demo, not a diagnosis and not medical advice.** "
     "A photo cannot replace a doctor's exam. The model was trained on dermoscopic "
     "images of mostly light skin and can be wrong, especially on phone photos. "
     "If a mole is new, changing, bleeding, asymmetric or you are worried, see a doctor or dermatologist."
@@ -146,9 +146,9 @@ def run_demo(img: Image.Image | None) -> str:
 def build_app():
     import gradio as gr
 
-    with gr.Blocks(title="Skin lesion classifier (demo, NOT a diagnosis)") as demo:
+    with gr.Blocks(title="Skin lesion classifier - hackathon demo") as demo:
         gr.Markdown(
-            "# Skin lesion classifier - educational demo\n"
+            "# Skin lesion classifier - hackathon demo\n"
             "Upload a close-up photo of a skin lesion. The model returns its top-3 "
             "possibilities from a baseline trained on HAM10000 (7 classes), plus general "
             "information about the top one.\n\n" + DISCLAIMER
